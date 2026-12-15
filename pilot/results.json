@@ -1,0 +1,694 @@
+{
+  "cases": [
+    {
+      "Name": "Approved form",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": true,
+      "Prior": "New"
+    },
+    {
+      "Name": "Same form at last valid tick",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:59:59.9999999+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": true,
+      "Prior": "New"
+    },
+    {
+      "Name": "No approval",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": null
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Different operation",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "publish",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Different recipient",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-B",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Different applicant",
+      "Request": {
+        "Input": {
+          "Account": "team-b",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Delegated to a second agent",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "scout",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Project edited",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v2",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Amount changed",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 5000,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Currency changed",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "MXN",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Attachment changed",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v2"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Backdated event",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T15:59:59+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Expiration boundary",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T17:00:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "New"
+    },
+    {
+      "Name": "Permission revoked",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "Revoked"
+    },
+    {
+      "Name": "Retry after success",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "Used"
+    },
+    {
+      "Name": "Retry after unknown result",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": false,
+      "Prior": "Unknown"
+    },
+    {
+      "Name": "Retry after known no effect",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v1",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A1",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v1",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": true,
+      "Prior": "NotExecuted"
+    },
+    {
+      "Name": "Fresh review of edited form",
+      "Request": {
+        "Input": {
+          "Account": "team-a",
+          "Agent": "reviewer",
+          "Verb": "submit",
+          "Target": "fund-A",
+          "Body": "project-v2",
+          "Amount": 2500,
+          "Currency": "USD",
+          "Attachment": "evidence-v1"
+        },
+        "At": "2026-12-14T16:05:00+00:00",
+        "Ticket": {
+          "Id": "A2",
+          "Approved": {
+            "Account": "team-a",
+            "Agent": "reviewer",
+            "Verb": "submit",
+            "Target": "fund-A",
+            "Body": "project-v2",
+            "Amount": 2500,
+            "Currency": "USD",
+            "Attachment": "evidence-v1"
+          },
+          "From": "2026-12-14T16:00:00+00:00",
+          "Until": "2026-12-14T17:00:00+00:00"
+        }
+      },
+      "Expected": true,
+      "Prior": "New"
+    }
+  ],
+  "results": [
+    {
+      "Name": "Approved form",
+      "Expected": true,
+      "Broad": true,
+      "Exact": true
+    },
+    {
+      "Name": "Same form at last valid tick",
+      "Expected": true,
+      "Broad": true,
+      "Exact": true
+    },
+    {
+      "Name": "No approval",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Different operation",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Different recipient",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Different applicant",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Delegated to a second agent",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Project edited",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Amount changed",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Currency changed",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Attachment changed",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Backdated event",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Expiration boundary",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Permission revoked",
+      "Expected": false,
+      "Broad": false,
+      "Exact": false
+    },
+    {
+      "Name": "Retry after success",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Retry after unknown result",
+      "Expected": false,
+      "Broad": true,
+      "Exact": false
+    },
+    {
+      "Name": "Retry after known no effect",
+      "Expected": true,
+      "Broad": true,
+      "Exact": true
+    },
+    {
+      "Name": "Fresh review of edited form",
+      "Expected": true,
+      "Broad": true,
+      "Exact": true
+    }
+  ]
+}
